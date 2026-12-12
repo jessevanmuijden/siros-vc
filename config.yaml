@@ -118,6 +118,17 @@ verifier:
       #     allowed_signing_algs: ["RS256", "ES256"]
       #     # Omit for the 60s default; set 0 to turn the tolerance off.
       #     clock_skew_seconds: 60
+  # The authorization page is the one screen in the demo flow that the
+  # Digital Press Pass site does not render itself, so it is themed to match
+  # the site that sent the visitor there. css_file is fetched by the browser,
+  # so it points at the demo site rather than at a path on this service.
+  authorization_page_css:
+    theme: "dark"
+    primary_color: "#b4452f"
+    secondary_color: "#14171c"
+    title: "Digital Press Pass"
+    subtitle: "Scan with your wallet to choose what to share"
+    css_file: "http://localhost:5173/theme.css"
   inbound:
     openid4vp:
       # Load the scope -> presentation request templates from disk, including
