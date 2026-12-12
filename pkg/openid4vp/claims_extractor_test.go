@@ -25,6 +25,28 @@ func TestClaimsExtractor_ExtractNestedClaim(t *testing.T) {
 			want: "John",
 		},
 		{
+			// An mdoc element outside org.iso.18013.5.1 is keyed only by
+			// its namespace-qualified name, and that name contains dots.
+			// Splitting it would look for a claim called "org".
+			name: "mdoc namespace-qualified key is the whole path",
+			claims: map[string]any{
+				"org.occrp.dpp.1.organisation_name": "OCCRP",
+			},
+			path: "org.occrp.dpp.1.organisation_name",
+			want: "OCCRP",
+		},
+		{
+			// The literal key wins, but only when it exists: a genuine
+			// traversal through a dotted path still works.
+			name: "literal key is preferred over traversal",
+			claims: map[string]any{
+				"a.b": "flat",
+				"a":   map[string]any{"b": "nested"},
+			},
+			path: "a.b",
+			want: "flat",
+		},
+		{
 			name: "nested claim - one level",
 			claims: map[string]any{
 				"address": map[string]any{

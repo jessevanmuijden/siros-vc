@@ -1,0 +1,127 @@
+# OCCRP Digital Press Pass presentation requests
+#
+# Four templates, one per scenario of the Digital Press Pass demo site. Each
+# is one OIDC scope, so the demo site is an ordinary OIDC relying party and a
+# login button is a scope.
+#
+# The Press Pass is an mdoc only (pilot decision ID-004), doctype
+# org.occrp.dpp.1, elements in the namespace of the same name. The credential
+# definition is press_pass.mdoc.json in sirosfoundation/demo-credentials.
+#
+# claim_mappings keys are namespace-qualified, because an mdoc element is
+# keyed by "<namespace>.<element>" and only org.iso.18013.5.1 also gets an
+# unqualified alias (extractMDocClaimsFromToken). Resolving a key that
+# contains dots as a literal rather than a path needs the fix in
+# claims_extractor.go's extractNestedClaim.
+#
+# Scenarios 1 and 2 are present but DISABLED: they need a zero-knowledge
+# proof, and the SIROS ID Wallet cannot produce one yet (wallet-frontend
+# #501). They are kept here, next to the two that work, so turning them on is
+# an edit to this file rather than a rediscovery of what they were meant to
+# be. Neither is a working request yet - see the note on each.
+
+templates:
+  # --- Scenario 1: prove you are a journalist -------------------------------
+  # Zero-knowledge proof over the Press Pass. No name, no identifier, no
+  # claims at all: a successful login IS the whole result.
+  #
+  # DISABLED. Left deliberately incomplete rather than guessed: the format
+  # identifier and the meta members (circuit system, verifier context) depend
+  # on which proof system the wallet ships, which is not settled. Filling
+  # them in with plausible-looking values would make this look ready when it
+  # is not.
+  - id: "press_pass_proof"
+    name: "Press Pass - proof only"
+    description: >-
+      Prove the holder has a valid Digital Press Pass, revealing nothing else.
+      Zero-knowledge; no name, no organisation, no identifier.
+    version: "0.1.0"
+    oidc_scopes:
+      - "press_pass_proof"
+    dcql:
+      credentials:
+        - id: "press_pass_proof"
+          format: "mso_mdoc"
+          meta:
+            doctype_value: "org.occrp.dpp.1"
+          claims: []
+    claim_mappings: {}
+    enabled: false
+
+  # --- Scenario 2: log in under a pseudonym ---------------------------------
+  # As scenario 1, plus a pseudonym derived from the pass's seed commitment
+  # (ssc, or psc where the issuer cannot remap it) and scoped to this
+  # verifier. The same journalist returning to this service gets the same
+  # pseudonym; another service gets a different one.
+  #
+  # DISABLED, for the same reason as scenario 1.
+  - id: "press_pass_pseudonym"
+    name: "Press Pass - pseudonym"
+    description: >-
+      Prove the holder has a valid Digital Press Pass and return a pseudonym
+      that is stable for this service and unlinkable to any other.
+    version: "0.1.0"
+    oidc_scopes:
+      - "press_pass_pseudonym"
+    dcql:
+      credentials:
+        - id: "press_pass_pseudonym"
+          format: "mso_mdoc"
+          meta:
+            doctype_value: "org.occrp.dpp.1"
+          claims: []
+    claim_mappings: {}
+    enabled: false
+
+  # --- Scenario 3: show your organisation -----------------------------------
+  # Selective disclosure. The accreditation desk needs the outlet, not the
+  # journalist: organisation_name and nothing else. Name, press card number
+  # and the seed commitments all stay in the wallet.
+  - id: "press_pass_org"
+    name: "Press Pass - organisation"
+    description: >-
+      Request the holder's organisation and proof that they hold a Digital
+      Press Pass. No name.
+    version: "0.1.0"
+    oidc_scopes:
+      - "press_pass_org"
+    dcql:
+      credentials:
+        - id: "press_pass_org"
+          format: "mso_mdoc"
+          meta:
+            doctype_value: "org.occrp.dpp.1"
+          claims:
+            - path: ["org.occrp.dpp.1", "organisation_name"]
+    claim_mappings:
+      org.occrp.dpp.1.organisation_name: "organisation_name"
+    enabled: true
+
+  # --- Scenario 4: show your name and organisation --------------------------
+  # Selective disclosure. Event registration or an interview request needs to
+  # know who is coming. Still not the press card number: that is a stable
+  # identifier, carried for in-person checks, and no online request asks for
+  # it.
+  - id: "press_pass_identity"
+    name: "Press Pass - name and organisation"
+    description: >-
+      Request the holder's name and organisation, and proof that they hold a
+      Digital Press Pass.
+    version: "0.1.0"
+    oidc_scopes:
+      - "press_pass_identity"
+    dcql:
+      credentials:
+        - id: "press_pass_identity"
+          format: "mso_mdoc"
+          meta:
+            doctype_value: "org.occrp.dpp.1"
+          claims:
+            - path: ["org.occrp.dpp.1", "given_name"]
+            - path: ["org.occrp.dpp.1", "family_name"]
+            - path: ["org.occrp.dpp.1", "organisation_name"]
+    claim_mappings:
+      org.occrp.dpp.1.given_name: "given_name"
+      org.occrp.dpp.1.family_name: "family_name"
+      org.occrp.dpp.1.organisation_name: "organisation_name"
+    enabled: true

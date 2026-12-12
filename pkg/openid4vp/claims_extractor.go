@@ -359,6 +359,23 @@ func extractNestedClaim(claims map[string]any, path string) (any, error) {
 		return nil, fmt.Errorf("empty claim path")
 	}
 
+	// A key that itself contains dots is the whole path, not a path to
+	// traverse. An mdoc element is keyed by its namespace-qualified name
+	// (extractMDocClaimsFromToken's qualifiedKey, e.g.
+	// "org.occrp.dpp.1.organisation_name"), and only the ISO namespace
+	// org.iso.18013.5.1 also gets an unqualified alias - so for a
+	// credential in any other namespace, splitting on dots looked for a
+	// claim called "org" and found nothing, and a template's whole
+	// claim_mappings silently produced an empty ID token.
+	//
+	// Before the nested walk, not after: a literal key is a more specific
+	// match than a traversal, and checking it first costs one map lookup.
+	// It can only turn a lookup that previously failed into one that
+	// succeeds, since a dotted key never matched the walk.
+	if value, ok := claims[path]; ok {
+		return value, nil
+	}
+
 	// Split path by dots for nested access
 	parts := strings.Split(path, ".")
 
