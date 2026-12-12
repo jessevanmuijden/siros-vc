@@ -17,6 +17,9 @@ common:
     mdl:
       mddl_file_path: "/metadata/mdl.mdoc.json"
       format: "mso_mdoc"
+    press_pass:
+      mddl_file_path: "/metadata/press_pass.mdoc.json"
+      format: "mso_mdoc"
     nym_auth:
       mddl_file_path: "/metadata/nym_auth.mdoc.json"
       format: "mso_mdoc"
@@ -68,6 +71,23 @@ verifier:
       session_duration: 3600
       access_token_duration: 3600
       id_token_duration: 3600
+      # The Digital Press Pass demo site, as an ordinary OIDC relying party.
+      # One scope per login button; see presentation_requests/press_pass.yaml.
+      static_clients:
+        - client_id: "press-pass-demo"
+          client_secret: "local-dev-only-not-a-real-secret"
+          client_name: "Digital Press Pass demo"
+          redirect_uris:
+            - "http://localhost:5173/callback"
+          allowed_scopes:
+            - "openid"
+            - "press_pass_org"
+            - "press_pass_identity"
+            - "press_pass_proof"
+            - "press_pass_pseudonym"
+          # client_secret_post: the token endpoint binds client_secret from
+          # the form only (handler_oidc.go), so Basic never authenticates.
+          token_endpoint_auth_method: "client_secret_post"
       # Dynamic Client Registration (RFC 7591) and the client configuration
       # endpoints that go with it (RFC 7592). Offered unless turned off:
       # set enabled: false and /register stops being served (404) and
@@ -100,6 +120,9 @@ verifier:
       #     clock_skew_seconds: 60
   inbound:
     openid4vp:
+      # Load the scope -> presentation request templates from disk, including
+      # presentation_requests/press_pass.yaml (mounted at /presentation_requests).
+      presentation_requests_dir: "/presentation_requests"
       token_endpoint: "https://verifier.vc.docker:8080/token"
       clients:
         "1003":
@@ -224,6 +247,7 @@ apigw:
           - "bootstrapping/pid.json"
           - "bootstrapping/mdl.json"
           - "bootstrapping/pid_mdoc.json"
+          - "bootstrapping/press_pass.json"
         users:
           - "100"
           - "102"
@@ -246,6 +270,13 @@ apigw:
         mdl:
           auth_provider: oidc
           authentic_source: "Skatteverket"
+          auth_claims: ["given_name", "family_name", "birth_date"]
+        # OCCRP Digital Press Pass. Issued against the member centre's own
+        # IdP in the pilot (decision ID-002, Rauthy); the local stack uses
+        # the same oidc provider every other scope here uses.
+        press_pass:
+          auth_provider: oidc
+          authentic_source: "OCCRP"
           auth_claims: ["given_name", "family_name", "birth_date"]
         # Example: a credential issuable only via /api/v1/datastore/preauth_offer.
         # Wallet-initiated PAR requests for this scope are rejected.

@@ -1,0 +1,98 @@
+{
+  "format": "mso_mdoc",
+  "doctype": "org.occrp.dpp.1",
+  "display": [
+    {
+      "locale": "en-US",
+      "name": "Digital Press Pass",
+      "description": "Proof that the holder is an accredited journalist, issued by an OCCRP member centre or partner organisation",
+      "background_color": "#1b1b2f",
+      "text_color": "#ffffff"
+    }
+  ],
+  "claims": {
+    "org.occrp.dpp.1": {
+      "given_name": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "given_name",
+        "description": "The journalist's given name, as held by the issuing organisation.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Given name"
+          }
+        ]
+      },
+      "family_name": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "family_name",
+        "description": "The journalist's family name, as held by the issuing organisation.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Family name"
+          }
+        ]
+      },
+      "organisation_name": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "organisation_name",
+        "description": "The member centre or partner organisation the journalist is affiliated with.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Organisation"
+          }
+        ]
+      },
+      "valid_until": {
+        "mandatory": true,
+        "value_type": "full-date",
+        "svg_id": "valid_until",
+        "description": "The date the pass stops being valid.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Valid until"
+          }
+        ]
+      },
+      "press_card_number": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "press_card_number",
+        "description": "The pass's own identifier, for in-person checks. A stable identifier: no online presentation requests it.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Press card number"
+          }
+        ]
+      },
+      "ssc": {
+        "mandatory": true,
+        "value_type": "bstr",
+        "description": "Issuer Known Seed Commitment, SHA-256 of a 16-byte secret seed shared between issuer and prover. Never disclosed in a presentation: it is the input a zero-knowledge pseudonym is derived from. See the nym_auth rulebook (eu.europa.ec.eudi.nym_auth.1).",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Secret seed commitment"
+          }
+        ]
+      },
+      "psc": {
+        "value_type": "bstr",
+        "description": "Issuer Unknown Seed Commitment, SHA-256 of a 16-byte seed known only to the prover. Never disclosed in a presentation. Optional: present when the pass supports pseudonyms the issuer cannot remap to an identity.",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Private seed commitment"
+          }
+        ]
+      }
+    }
+  }
+}
