@@ -10,13 +10,20 @@
       "authentic_source_person_id_100"
     ],
     "document_data": {
+      "authentic_source_name": "OCCRP",
+      "trust_anchor_url": "https://registry.siros.org/sirosfoundation/dpp_v1",
+      "issue_date": "2026-12-15",
+      "expiry_date": "2027-12-31",
+      "document_number": "OCCRP-100-2026",
       "given_name": "Helen",
       "family_name": "Mirren",
-      "issuing_name": "OCCRP",
-      "organization": "OCCRP",
-      "expiry_date": "2027-12-31",
-      "press_card_number": "OCCRP-100-2026",
-      "ssc": "6p4kHJ/XL3u0JMn3R/7WKi7qSvbjuCmF/CHfqCWd+kE="
+      "email": "helen.mirren@occrp.org",
+      "ssc": "6p4kHJ/XL3u0JMn3R/7WKi7qSvbjuCmF/CHfqCWd+kE=",
+      "display_name": "Helen Mirren",
+      "role": "Investigative journalist",
+      "organisation_name": "OCCRP",
+      "organisation_url": "https://www.occrp.org",
+      "category": "non-qualified"
     }
   },
   "102": {
@@ -30,13 +37,20 @@
       "authentic_source_person_id_102"
     ],
     "document_data": {
+      "authentic_source_name": "OCCRP",
+      "trust_anchor_url": "https://registry.siros.org/sirosfoundation/dpp_v1",
+      "issue_date": "2026-12-15",
+      "expiry_date": "2027-12-31",
+      "document_number": "BI-102-2026",
       "given_name": "Nizhoni",
       "family_name": "Adeyemi",
-      "issuing_name": "OCCRP",
-      "organization": "Balkan Insight",
-      "expiry_date": "2027-12-31",
-      "press_card_number": "BI-102-2026",
-      "ssc": "8618epu9rgRHzTkLoWc/45dlzEhdpk3fEoRyM7gk0cc="
+      "email": "nizhoni.adeyemi@balkaninsight.com",
+      "ssc": "8618epu9rgRHzTkLoWc/45dlzEhdpk3fEoRyM7gk0cc=",
+      "display_name": "Nizhoni Adeyemi",
+      "role": "Investigative journalist",
+      "organisation_name": "Balkan Insight",
+      "organisation_url": "https://balkaninsight.com",
+      "category": "non-qualified"
     }
   }
 }

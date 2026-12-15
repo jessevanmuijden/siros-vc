@@ -1,22 +1,76 @@
 {
   "format": "mso_mdoc",
-  "doctype": "org.occrp.dpp.1",
+  "doctype": "urn:digitalpresspass.org:credential:dpp:v1",
   "display": [
     {
       "locale": "en-US",
       "name": "Digital Press Pass",
-      "description": "Proof that the holder is an accredited journalist, issued by an OCCRP member centre or partner organisation",
-      "background_color": "#1b1b2f",
-      "text_color": "#ffffff"
+      "description": "Digital Press Pass: professional journalist accreditation (non-qualified EAA, ISO/IEC 18013-5)",
+      "background_color": "#12573f",
+      "text_color": "#ecedf0"
     }
   ],
   "claims": {
-    "org.occrp.dpp.1": {
+    "urn:digitalpresspass.org:credential:dpp:v1": {
+      "authentic_source_name": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "authentic_source_name",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Accredited by"
+          }
+        ]
+      },
+      "trust_anchor_url": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "trust_anchor_url",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Trust anchor"
+          }
+        ]
+      },
+      "issue_date": {
+        "mandatory": true,
+        "value_type": "full-date",
+        "svg_id": "issue_date",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Issue date"
+          }
+        ]
+      },
+      "expiry_date": {
+        "mandatory": true,
+        "value_type": "full-date",
+        "svg_id": "expiry_date",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Expiry date"
+          }
+        ]
+      },
+      "document_number": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "document_number",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Pass number"
+          }
+        ]
+      },
       "given_name": {
         "mandatory": true,
         "value_type": "tstr",
         "svg_id": "given_name",
-        "description": "The journalist's given name, as held by the issuing organisation.",
         "display": [
           {
             "locale": "en-US",
@@ -28,7 +82,6 @@
         "mandatory": true,
         "value_type": "tstr",
         "svg_id": "family_name",
-        "description": "The journalist's family name, as held by the issuing organisation.",
         "display": [
           {
             "locale": "en-US",
@@ -36,72 +89,96 @@
           }
         ]
       },
-      "issuing_name": {
+      "email": {
         "mandatory": true,
         "value_type": "tstr",
-        "svg_id": "issuing_name",
-        "description": "The organisation that issued the pass, shown as \"Issued by\" on the card.",
+        "svg_id": "email",
         "display": [
           {
             "locale": "en-US",
-            "name": "Issued by"
+            "name": "Email"
           }
         ]
       },
-      "organization": {
-        "mandatory": true,
+      "display_name": {
         "value_type": "tstr",
-        "svg_id": "organization",
-        "description": "The member centre or partner organisation the journalist is affiliated with.",
+        "svg_id": "display_name",
         "display": [
           {
             "locale": "en-US",
-            "name": "Organization"
+            "name": "Byline"
           }
         ]
       },
-      "expiry_date": {
-        "mandatory": true,
-        "value_type": "full-date",
-        "svg_id": "expiry_date",
-        "description": "The date the pass stops being valid.",
+      "portrait": {
+        "value_type": "bstr",
+        "svg_id": "portrait",
         "display": [
           {
             "locale": "en-US",
-            "name": "Valid until"
+            "name": "Photo"
           }
         ]
       },
-      "press_card_number": {
-        "mandatory": true,
+      "role": {
         "value_type": "tstr",
-        "svg_id": "press_card_number",
-        "description": "The pass's own identifier, for in-person checks. A stable identifier: no online presentation requests it.",
+        "svg_id": "role",
         "display": [
           {
             "locale": "en-US",
-            "name": "Press card number"
+            "name": "Role"
+          }
+        ]
+      },
+      "profile": {
+        "value_type": "tstr",
+        "svg_id": "profile",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Profile"
+          }
+        ]
+      },
+      "organisation_name": {
+        "value_type": "tstr",
+        "svg_id": "organisation_name",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Organisation"
+          }
+        ]
+      },
+      "organisation_url": {
+        "value_type": "tstr",
+        "svg_id": "organisation_url",
+        "display": [
+          {
+            "locale": "en-US",
+            "name": "Organisation website"
           }
         ]
       },
       "ssc": {
         "mandatory": true,
         "value_type": "bstr",
-        "description": "Issuer Known Seed Commitment, SHA-256 of a 16-byte secret seed shared between issuer and prover. Never disclosed in a presentation: it is the input a zero-knowledge pseudonym is derived from. See the nym_auth rulebook (eu.europa.ec.eudi.nym_auth.1).",
-        "display": [
-          {
-            "locale": "en-US",
-            "name": "Secret seed commitment"
-          }
-        ]
+        "svg_id": "ssc"
       },
       "psc": {
         "value_type": "bstr",
-        "description": "Issuer Unknown Seed Commitment, SHA-256 of a 16-byte seed known only to the prover. Never disclosed in a presentation. Optional: present when the pass supports pseudonyms the issuer cannot remap to an identity.",
+        "svg_id": "psc"
+      }
+    },
+    "org.etsi.01947201.010101": {
+      "category": {
+        "mandatory": true,
+        "value_type": "tstr",
+        "svg_id": "category",
         "display": [
           {
             "locale": "en-US",
-            "name": "Private seed commitment"
+            "name": "Category"
           }
         ]
       }

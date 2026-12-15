@@ -27,13 +27,13 @@ func TestClaimsExtractor_ExtractNestedClaim(t *testing.T) {
 		{
 			// An mdoc element outside org.iso.18013.5.1 is keyed only by
 			// its namespace-qualified name, and that name contains dots.
-			// Splitting it would look for a claim called "org".
+			// Splitting it would look for a claim called "urn".
 			name: "mdoc namespace-qualified key is the whole path",
 			claims: map[string]any{
-				"org.occrp.dpp.1.organization": "OCCRP",
+				"urn:digitalpresspass.org:credential:dpp:v1.organisation_name": "Balkan Insight",
 			},
-			path: "org.occrp.dpp.1.organization",
-			want: "OCCRP",
+			path: "urn:digitalpresspass.org:credential:dpp:v1.organisation_name",
+			want: "Balkan Insight",
 		},
 		{
 			// The literal key wins, but only when it exists: a genuine
