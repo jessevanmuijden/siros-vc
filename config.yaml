@@ -65,7 +65,12 @@ verifier:
   outbound:
     oidc_provider:
       issuer: "https://verifier.vc.docker:8080"
-      subject_type: "public"
+      # pairwise, not public: every relying party gets a different subject
+      # identifier for the same wallet. The press pass demo's pseudonym
+      # scenario depends on it, and it is the more private default for any
+      # other client here. Note that a client's own registered subject_type
+      # is stored but not consulted: client.go reads this global setting.
+      subject_type: "pairwise"
       subject_salt: "dev-salt-verifier"
       code_duration: 300
       session_duration: 3600
@@ -87,6 +92,20 @@ verifier:
             - "press_pass_pseudonym"
           # client_secret_post: the token endpoint binds client_secret from
           # the form only (handler_oidc.go), so Basic never authenticates.
+          token_endpoint_auth_method: "client_secret_post"
+        # The pseudonym scenario logs in as its own relying party. The subject
+        # identifier is SHA256(walletID || clientID || salt), so a second
+        # client_id is what makes one pass present a different, unlinkable
+        # identifier to each service. With a single client every press_pass
+        # scope would share one `sub`.
+        - client_id: "press-pass-pseudonym"
+          client_secret: "local-dev-only-not-a-real-secret"
+          client_name: "Research platform (Aleph Pro)"
+          redirect_uris:
+            - "http://localhost:5173/callback"
+          allowed_scopes:
+            - "openid"
+            - "press_pass_pseudonym"
           token_endpoint_auth_method: "client_secret_post"
       # Dynamic Client Registration (RFC 7591) and the client configuration
       # endpoints that go with it (RFC 7592). Offered unless turned off:

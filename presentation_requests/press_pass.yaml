@@ -46,7 +46,7 @@ templates:
             doctype_value: "urn:digitalpresspass.org:credential:dpp:v1"
           claims: []
     claim_mappings: {}
-    enabled: false
+    enabled: true
 
   # --- Scenario 2: log in under a pseudonym ---------------------------------
   # As scenario 1, plus a pseudonym derived from the pass's seed commitment
@@ -71,7 +71,7 @@ templates:
             doctype_value: "urn:digitalpresspass.org:credential:dpp:v1"
           claims: []
     claim_mappings: {}
-    enabled: false
+    enabled: true
 
   # --- Scenario 3: show your organisation -----------------------------------
   # Selective disclosure. The accreditation desk needs the outlet, not the
