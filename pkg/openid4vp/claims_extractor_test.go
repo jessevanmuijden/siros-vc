@@ -30,9 +30,9 @@ func TestClaimsExtractor_ExtractNestedClaim(t *testing.T) {
 			// Splitting it would look for a claim called "org".
 			name: "mdoc namespace-qualified key is the whole path",
 			claims: map[string]any{
-				"org.occrp.dpp.1.organisation_name": "OCCRP",
+				"org.occrp.dpp.1.organization": "OCCRP",
 			},
-			path: "org.occrp.dpp.1.organisation_name",
+			path: "org.occrp.dpp.1.organization",
 			want: "OCCRP",
 		},
 		{

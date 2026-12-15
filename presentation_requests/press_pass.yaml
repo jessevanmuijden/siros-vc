@@ -75,7 +75,7 @@ templates:
 
   # --- Scenario 3: show your organisation -----------------------------------
   # Selective disclosure. The accreditation desk needs the outlet, not the
-  # journalist: organisation_name and nothing else. Name, press card number
+  # journalist: organization and nothing else. Name, press card number
   # and the seed commitments all stay in the wallet.
   - id: "press_pass_org"
     name: "Press Pass - organisation"
@@ -92,9 +92,9 @@ templates:
           meta:
             doctype_value: "org.occrp.dpp.1"
           claims:
-            - path: ["org.occrp.dpp.1", "organisation_name"]
+            - path: ["org.occrp.dpp.1", "organization"]
     claim_mappings:
-      org.occrp.dpp.1.organisation_name: "organisation_name"
+      org.occrp.dpp.1.organization: "organization"
     enabled: true
 
   # --- Scenario 4: show your name and organisation --------------------------
@@ -119,9 +119,9 @@ templates:
           claims:
             - path: ["org.occrp.dpp.1", "given_name"]
             - path: ["org.occrp.dpp.1", "family_name"]
-            - path: ["org.occrp.dpp.1", "organisation_name"]
+            - path: ["org.occrp.dpp.1", "organization"]
     claim_mappings:
       org.occrp.dpp.1.given_name: "given_name"
       org.occrp.dpp.1.family_name: "family_name"
-      org.occrp.dpp.1.organisation_name: "organisation_name"
+      org.occrp.dpp.1.organization: "organization"
     enabled: true
