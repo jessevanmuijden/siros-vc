@@ -26,7 +26,6 @@
       "trust_anchor_url": {
         "mandatory": true,
         "value_type": "tstr",
-        "svg_id": "trust_anchor_url",
         "display": [
           {
             "locale": "en-US",
@@ -162,12 +161,10 @@
       },
       "ssc": {
         "mandatory": true,
-        "value_type": "bstr",
-        "svg_id": "ssc"
+        "value_type": "bstr"
       },
       "psc": {
-        "value_type": "bstr",
-        "svg_id": "psc"
+        "value_type": "bstr"
       }
     },
     "org.etsi.01947201.010101": {
