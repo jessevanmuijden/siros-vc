@@ -80,3 +80,10 @@ secrets.yaml
 # The lock one fly/deploy.sh run holds over the secrets file for the length of
 # the run. It sits beside the same file, as <target>.lock.
 *.yaml.lock
+
+# Local overrides for running the dev stack off the compose defaults: a config
+# with TLS disabled and the gateway reachable on localhost, and the compose file
+# pinning the images the Makefile actually builds. Both hold host-specific
+# values and neither belongs upstream.
+/config.local.yaml
+/docker-compose.local.yaml
